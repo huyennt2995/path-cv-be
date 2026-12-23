@@ -1,0 +1,19 @@
+import { Entity, Column, PrimaryGeneratedColumn } from 'typeorm';
+
+@Entity()
+export class User {
+  @PrimaryGeneratedColumn('uuid')
+  id: string;
+
+  @Column()
+  password: string;
+
+  @Column({ default: true })
+  isActive: boolean;
+
+  @Column({ unique: true })
+  email: string;
+
+  @Column({ type: 'varchar', nullable: true })
+  hashedRefreshToken: string | null;
+}
