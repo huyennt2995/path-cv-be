@@ -1,1 +1,23 @@
-node_modules
+# Dependencies
+node_modules/
+
+# Environment files (secrets)
+.env
+.env.*
+!.env.example
+
+# Build output
+dist/
+*.tsbuildinfo
+
+# Logs
+logs/
+*.log
+
+# Test coverage
+coverage/
+
+# OS and editor files
+.DS_Store
+.idea/
+.vscode/
