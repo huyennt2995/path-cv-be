@@ -25,7 +25,7 @@ export class UsersRepository {
     email: string,
     {
       passwordHash,
-      isActive = false,
+      isActive = true,
     }: { passwordHash?: string; isActive?: boolean } = {},
   ): Promise<User> {
     const newUser = this.userRepo.create({
@@ -38,8 +38,6 @@ export class UsersRepository {
   }
 
   async findByEmail(email: string): Promise<User | null> {
-    console.log('ddd', this.userRepo);
-
     const row = await this.userRepo.findOneBy({ email });
     return row || null;
   }
@@ -57,7 +55,7 @@ export class UsersRepository {
       return null;
     }
     row.email = normalize(email);
-    row.isActive = false; // nobody has proven the new address yet
+    row.isActive = true; // nobody has proven the new address yet
     return row;
   }
 

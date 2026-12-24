@@ -8,6 +8,7 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import { AuthenticationModule } from '@nestjs/authentication';
 import { User } from './users/user.entity.js';
 import { AuthModule } from './auth/auth.module.js';
+import { authenticationOptions } from './auth/auth.options.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -27,7 +28,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     //     synchronize: true, // Set to false in production
     //   }),
     // }),
-    // ConfigModule.forRoot(),
+    ConfigModule.forRoot({ isGlobal: true }),
     TypeOrmModule.forRootAsync({
       imports: [ConfigModule],
       useFactory: (configService: ConfigService) => ({
@@ -41,11 +42,9 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
         synchronize: true,
       }),
     }),
-    AuthenticationModule.forRoot({
-      session: {
-        absoluteTtl: '14d', // signed out after 14 days, however active
-        idleTtl: '3d', // or after 3 days without a request
-      },
+    AuthenticationModule.forRootAsync({
+      inject: [ConfigService],
+      useFactory: authenticationOptions,
     }),
     UsersModule,
     AuthModule,
